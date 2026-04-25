@@ -1,5 +1,17 @@
 import CounterSection from "@/components/CounterSection";
+import Venue from "@/components/Venue";
+import { SeriesOFJoy } from "@/components/SeriesOFJoy";
+import Khuasekhidmat from "@/components/Khuasekhidmat";
+import HeroSection from "@/components/HeroSection";
 
 export default function Home() {
-  return <CounterSection />;
+  return (
+    <>
+      <HeroSection />
+      <CounterSection />
+      <Venue />
+      <SeriesOFJoy />
+      <Khuasekhidmat />
+    </>
+  );
 }
