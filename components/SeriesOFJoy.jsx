@@ -103,8 +103,45 @@
 
 "use client";
 
-import React from "react";
-import { motion } from "framer-motion";
+import React, { useEffect, useRef } from "react";
+import { motion, useInView } from "framer-motion";
+
+const PATH =
+  "M60 28 C58 70,72 116,64 168 C58 212,42 252,50 304 C55 346,58 378,60 394";
+
+function TimelinePath() {
+  const pathRef = useRef(null);
+  const containerRef = useRef(null);
+  const inView = useInView(containerRef, { once: true });
+
+  useEffect(() => {
+    const path = pathRef.current;
+    if (!path) return;
+    const length = path.getTotalLength();
+    path.style.strokeDasharray = length;
+    path.style.strokeDashoffset = inView ? "0" : length;
+    path.style.transition = inView
+      ? "stroke-dashoffset 2s ease-in-out"
+      : "none";
+  }, [inView]);
+
+  return (
+    <svg
+      ref={containerRef}
+      viewBox="0 0 120 420"
+      className="absolute left-1/2 top-0 h-full w-[100px] -translate-x-1/2"
+    >
+      <path
+        ref={pathRef}
+        d={PATH}
+        fill="none"
+        stroke="#623D02"
+        strokeWidth="1.4"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
 
 const events = [
   {
@@ -136,7 +173,7 @@ const events = [
 const dotPositions = [
   "left-[50%]",
   "left-[50.8%]",
-  "left-[46%] md:left-[48%]",
+  "left-[47%] md:left-[48%]",
   "left-[50%]",
 ];
 
@@ -160,28 +197,7 @@ export const SeriesOFJoy = () => {
 
         <div className="relative mx-auto mt-12 h-[380px] w-full max-w-[420px] sm:h-[420px]">
           {/* Timeline line draw */}
-          <motion.svg
-            viewBox="0 0 120 420"
-            className="absolute left-1/2 top-0 h-full w-[100px] -translate-x-1/2"
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-          >
-            <motion.path
-              d="M60 28 C58 70,72 116,64 168 C58 212,42 252,50 304 C55 346,58 378,60 394"
-              fill="none"
-              stroke="#623D02"
-              strokeWidth="1.4"
-              strokeLinecap="round"
-              initial={{ pathLength: 0 }}
-              whileInView={{ pathLength: 1 }}
-              viewport={{ once: true }}
-              transition={{
-                duration: 2,
-                ease: "easeInOut",
-              }}
-            />
-          </motion.svg>
+          <TimelinePath />
 
           {events.map((event, i) => (
             <div
