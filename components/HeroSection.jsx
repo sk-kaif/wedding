@@ -1,5 +1,98 @@
+// import Image from "next/image";
+// import React from "react";
+
+// const HeroSection = () => {
+//   return (
+//     <section className="relative overflow-hidden bg-[#f8f4ea]">
+//       <div className="relative min-h-screen ">
+//         {/* Background */}
+//         <Image
+//           src="/fullFlowerbgofkhuas.png"
+//           alt=""
+//           fill
+//           priority
+//           // sizes=""
+//           className="object-cover object-center"
+//         />
+
+//         <div className="relative z-10 min-h-screen flex flex-col items-center justify-content px-6 pt-10 pb-20 text-[#9a6a2e]">
+//           {/* Arabic */}
+//           <Image
+//             src="/heroSectionArabic.png"
+//             alt="Bismillah"
+//             width={340}
+//             height={120}
+//             className="w-[180px] md:w-[320px] h-auto"
+//           />
+
+//           {/* Diagonal Names Layout */}
+//           <div className="w-full max-w-5xl mt-24 md:mt-20">
+//             {/* Arshad left */}
+//             <div className="flex justify-start">
+//               <h1 className="text-[58px] md:text-[120px] leading-none font-light">
+//                 Arshad
+//               </h1>
+//             </div>
+
+//             {/* Weds centered */}
+//             <div className="relative flex items-center justify-center my-2">
+//               <Image
+//                 src="/wedsText.png"
+//                 alt="Weds"
+//                 width={900}
+//                 height={80}
+//                 className="relative z-10  h-auto"
+//               />
+//             </div>
+
+//             {/* Afira right */}
+//             <div className="flex justify-end mt-2 md:-mt-1">
+//               <h1 className="text-[58px] md:text-[120px] leading-none font-light">
+//                 Afira
+//               </h1>
+//             </div>
+//           </div>
+
+//           {/* Invite text */}
+//           <div className="mt-8 md:mt-2 text-center h-[150px] md:h-auto  flex flex-col items-center justify-end">
+//             <h2 className="text-[22px] display-none md:text-[42px] font-light">
+//               From Nakwhwa Family
+//             </h2>
+
+//             <p className="text-[16px] md:text-[28px] font-light">
+//               " With the blessings of Allah, we begin our forever, united in
+//               love and faith.”
+//             </p>
+//           </div>
+//         </div>
+//       </div>
+//     </section>
+//   );
+// };
+
+// export default HeroSection;
+
+"use client";
+
 import Image from "next/image";
 import React from "react";
+import { motion } from "framer-motion";
+
+const fadeUp = {
+  hidden: {
+    opacity: 0,
+    y: 40,
+  },
+  visible: (delay = 0) => ({
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 1.2,
+      delay,
+      ease: [0.22, 1, 0.36, 1],
+    },
+  }),
+};
 
 const HeroSection = () => {
   return (
@@ -11,58 +104,94 @@ const HeroSection = () => {
           alt=""
           fill
           priority
-          sizes="100vw"
           className="object-cover object-center"
         />
 
-        <div className="relative z-10 min-h-screen flex flex-col items-center px-6 pt-10 pb-20 text-[#9a6a2e]">
+        <div className="relative z-10 min-h-screen flex flex-col items-center justify-content px-6 pt-10 pb-20 text-[#9a6a2e]">
           {/* Arabic */}
-          <Image
-            src="/heroSectionArabic.png"
-            alt="Bismillah"
-            width={340}
-            height={120}
-            className="w-[180px] md:w-[320px] h-auto"
-          />
+          <motion.div
+            variants={fadeUp}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.4 }}
+            custom={0.1}
+          >
+            <Image
+              src="/heroSectionArabic.png"
+              alt="Bismillah"
+              width={340}
+              height={120}
+              className="w-[180px] md:w-[320px] h-auto"
+            />
+          </motion.div>
 
-          {/* Diagonal Names Layout */}
-          <div className="w-full max-w-5xl mt-14 md:mt-20">
-            {/* Nawab left */}
-            <div className="flex justify-start">
+          {/* Names */}
+          <div className="w-full max-w-5xl mt-24 md:mt-20">
+            {/* Arshad */}
+            <motion.div
+              className="flex justify-start"
+              variants={fadeUp}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.4 }}
+              custom={0.25}
+            >
               <h1 className="text-[58px] md:text-[120px] leading-none font-light">
-                Nawab
+                Arshad
               </h1>
-            </div>
+            </motion.div>
 
-            {/* Weds centered */}
-            <div className="relative flex items-center justify-center my-2">
+            {/* Weds */}
+            <motion.div
+              className="relative flex items-center justify-center my-2"
+              variants={fadeUp}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.4 }}
+              custom={0.45}
+            >
               <Image
                 src="/wedsText.png"
                 alt="Weds"
                 width={900}
                 height={80}
-                className="relative z-10  h-auto"
+                className="relative z-10 h-auto"
               />
-            </div>
+            </motion.div>
 
-            {/* Lily right */}
-            <div className="flex justify-end mt-2 md:-mt-1">
+            {/* Afira */}
+            <motion.div
+              className="flex justify-end mt-2 md:-mt-1"
+              variants={fadeUp}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.4 }}
+              custom={0.65}
+            >
               <h1 className="text-[58px] md:text-[120px] leading-none font-light">
-                Lily
+                Afira
               </h1>
-            </div>
+            </motion.div>
           </div>
 
           {/* Invite text */}
-          <div className="mt-20 md:mt-2 text-center">
-            <h3 className="text-[22px] md:text-[42px] font-light">
-              To Ahmed Jamil Sahab
-            </h3>
+          <motion.div
+            className="mt-8 md:mt-2 text-center h-[150px] md:h-auto flex flex-col items-center justify-end"
+            variants={fadeUp}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.4 }}
+            custom={0.85}
+          >
+            <h2 className="text-[22px] md:text-[42px] font-light">
+              From Nakwhwa Family
+            </h2>
 
-            <p className="text-[13px] md:text-[28px] font-light">
-              &amp; Respective Family Members
+            <p className="text-[16px] md:text-[28px] font-light">
+              " With the blessings of Allah, we begin our forever, united in
+              love and faith.”
             </p>
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>
