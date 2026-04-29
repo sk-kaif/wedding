@@ -29,9 +29,11 @@ import { motion } from "framer-motion";
 
 const Footer = () => {
   return (
+    <>
     <section
       className="relative overflow-hidden h-[280px] sm:h-[350px] md:h-[450px] bg-cover bg-left md:bg-center bg-no-repeat px-6 text-[#623D02]"
-      style={{ backgroundImage: "url('/footerBg.png')" }}
+      style={{ backgroundImage: "url('/footer4x.png')" }}
+      // style={{ backgroundImage: "url('/footerBg.png')" }}
     >
       {/* Soft background fade in */}
       <motion.div
@@ -82,6 +84,8 @@ const Footer = () => {
         </motion.h2>
       </div>
     </section>
+    </>
+    
   );
 };
 
