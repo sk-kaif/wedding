@@ -72,7 +72,6 @@
 
 // export default HeroSection;
 
-
 //path /components\HeroSection.jsx
 "use client";
 
@@ -149,7 +148,7 @@ const HeroSection = () => {
 
           {/* Names */}
           <div className="w-full max-w-5xl mt-24 md:mt-20">
-            {/* Arshad */}
+            {/* Afira */}
             <motion.div
               className="flex justify-start"
               variants={fadeUp}
@@ -158,7 +157,7 @@ const HeroSection = () => {
               custom={0.25}
             >
               <h1 className="text-[58px] md:text-[120px] leading-none font-light">
-                Arshad
+                Afira
               </h1>
             </motion.div>
 
@@ -179,7 +178,7 @@ const HeroSection = () => {
               />
             </motion.div>
 
-            {/* Afira */}
+            {/* Arshad Ali */}
             <motion.div
               className="flex justify-end mt-2 md:-mt-1"
               variants={fadeUp}
@@ -188,7 +187,7 @@ const HeroSection = () => {
               custom={0.65}
             >
               <h1 className="text-[58px] md:text-[120px] leading-none font-light">
-                Afira
+                Arshad
               </h1>
             </motion.div>
           </div>
@@ -217,6 +216,3 @@ const HeroSection = () => {
 };
 
 export default HeroSection;
-
-
-

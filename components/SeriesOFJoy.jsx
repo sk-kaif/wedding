@@ -145,26 +145,26 @@ function TimelinePath() {
 
 const events = [
   {
-    name: "Nikah",
-    subtitle: "June 14, 10:00 AM at <br /> Groom's Home",
+    name: "Haldi",
+    subtitle: "June 10, 06:00 PM at <br /> Groom's Home",
     side: "left",
     top: "18%",
   },
   {
-    name: "Walima",
-    subtitle: "June 14, 10:00 AM at <br /> Groom's Home",
+    name: "Mehdi",
+    subtitle: "June 11, 06:00 PM at <br /> Groom's Home",
     side: "right",
     top: "40%",
   },
   {
-    name: "Dawat",
-    subtitle: "June 14, 10:00 AM at <br /> Groom's Home",
+    name: "Nikah",
+    subtitle: "June 12, 07:00 PM at <br /> Saltanat Banquet Hall",
     side: "left",
     top: "62%",
   },
   {
-    name: "Rukhsati",
-    subtitle: "June 14, 10:00 AM at <br /> Groom's Home",
+    name: "Dawat",
+    subtitle: "June 12, 08:00 PM at <br /> Saltanat Banquet Hall",
     side: "right",
     top: "86%",
   },
@@ -236,13 +236,13 @@ export const SeriesOFJoy = () => {
                 }}
                 className={`absolute top-1/2 -translate-y-1/2 ${
                   event.side === "left"
-                    ? "md:right-[58%] right-[50%] -translate-x-10 sm:-translate-x-14"
-                    : "md:left-[58%] left-[50%] translate-x-10 sm:translate-x-14"
+                    ? "md:right-[58%] right-[46%] -translate-x-10 sm:-translate-x-14"
+                    : "md:left-[58%] left-[46%] translate-x-10 sm:translate-x-14"
                 }`}
               >
                 <p className="text-[1.85rem] sm:text-[3rem]">{event.name}</p>
 
-                <p className="text-sm sm:text-base font-sans">
+                <p className="text-sm sm:text-base font-sans tracking-[1.7px] leading-relaxed">
                   {event.subtitle.split("<br />").map((part, index) => (
                     <React.Fragment key={index}>
                       {part}

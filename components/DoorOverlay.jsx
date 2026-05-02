@@ -23,8 +23,19 @@ const DoorOverlay = ({ children }) => {
               transition={{ duration: 1.5, ease: [0.45, 0, 0.55, 1] }}
               className="relative w-1/2 h-full bg-[#9a6a2e] border-r border-[#f8f4ea]/20 shadow-2xl flex items-center justify-end"
             >
-               {/* Door Pattern/Texture */}
-               <div className="absolute inset-0 bg-[url('/left-door-bgtexture.png')] bg-cover bg-right" />
+              {/* Door Pattern/Texture */}
+              {/* mobile bg image */}
+              {/* <div className="absolute inset-0 bg-[url('/new-left-mobile-door-bgtexture.png')] bg-cover bg-right" /> */}
+
+              {/* desktop bg image */}
+
+              {/* <div className="absolute inset-0 bg-[url('/new-left-door-bgtexture.png')] bg-cover bg-right" /> */}
+
+              {/* Mobile BG */}
+              <div className="absolute inset-0 bg-[url('/new-left-mobile-door-bgtexture.png')] bg-cover bg-right md:hidden" />
+
+              {/* Desktop BG */}
+              <div className="absolute inset-0 hidden md:block bg-[url('/new-left-door-bgtexture.png')] bg-cover bg-right" />
             </motion.div>
 
             {/* Right Door */}
@@ -34,11 +45,21 @@ const DoorOverlay = ({ children }) => {
               transition={{ duration: 1.5, ease: [0.45, 0, 0.55, 1] }}
               className="relative w-1/2 h-full bg-[#9a6a2e] border-l border-[#f8f4ea]/20 shadow-2xl flex items-center justify-start"
             >
-               <div className="absolute inset-0 bg-[url('/right-door-bgtexture.png')] bg-cover bg-left" />
+              {/* mobile bg image */}
+              {/* <div className="absolute inset-0 bg-[url('/new-right-mobile-door-bgtexture.png')] bg-cover bg-left" /> */}
+
+              {/* desktop bg image */}
+              {/* <div className="absolute inset-0 bg-[url('/new-right-door-bgtexture.png')] bg-cover bg-left" /> */}
+
+              {/* Mobile BG */}
+              <div className="absolute inset-0 bg-[url('/new-right-mobile-door-bgtexture.png')] bg-cover bg-left md:hidden" />
+
+              {/* Desktop BG */}
+              <div className="absolute inset-0 hidden md:block bg-[url('/new-right-door-bgtexture.png')] bg-cover bg-left" />
             </motion.div>
 
             {/* Center Prompt */}
-            <motion.div 
+            <motion.div
               initial={{ opacity: 0, scale: 0.8 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0 }}
@@ -54,26 +75,30 @@ const DoorOverlay = ({ children }) => {
                   boxShadow: [
                     "0 0 30px rgba(0,0,0,0.5)",
                     "0 0 50px rgba(197,160,89,0.2)",
-                    "0 0 30px rgba(0,0,0,0.5)"
-                  ]
+                    "0 0 30px rgba(0,0,0,0.5)",
+                  ],
                 }}
                 transition={{
                   boxShadow: {
                     duration: 4,
                     repeat: Infinity,
-                    ease: "easeInOut"
-                  }
+                    ease: "easeInOut",
+                  },
                 }}
               >
                 {/* Decorative Rotating Rings */}
                 <motion.div
                   className="absolute inset-2 rounded-full border border-[#c5a059]/10"
                   animate={{ rotate: 360 }}
-                  transition={{ duration: 25, repeat: Infinity, ease: "linear" }}
+                  transition={{
+                    duration: 25,
+                    repeat: Infinity,
+                    ease: "linear",
+                  }}
                 />
 
                 {/* Inner Gold Ring */}
-                 <div className="absolute inset-[6px] rounded-full border border-[#c5a059]/20" />
+                <div className="absolute inset-[6px] rounded-full border border-[#c5a059]/20" />
                 <div className="absolute inset-[14px] rounded-full border border-[#c5a059]/10" />
 
                 {/* Text Content */}
@@ -89,7 +114,9 @@ const DoorOverlay = ({ children }) => {
       </AnimatePresence>
 
       {/* Main Content */}
-      <div className={`${!isOpen ? "h-screen overflow-hidden" : "min-h-screen"}`}>
+      <div
+        className={`${!isOpen ? "h-screen overflow-hidden" : "min-h-screen"}`}
+      >
         {children}
       </div>
     </DoorContext.Provider>

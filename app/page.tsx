@@ -13,10 +13,10 @@ export default function Home() {
       <main>
         <HeroSection />
         <CounterSection />
-        <QuoteSections startAnimation={true}/>
+        <QuoteSections startAnimation={true} />
         <SeriesOFJoy />
         <Venue />
-        <Khuasekhidmat />
+        {/* <Khuasekhidmat /> */}
         <Footer />
       </main>
     </DoorOverlay>
