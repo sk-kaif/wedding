@@ -103,7 +103,7 @@ import Image from "next/image";
 import React, { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 
-const TARGET_DATE = new Date(2026, 5, 14, 0, 0, 0).getTime();
+const TARGET_DATE = new Date(2026, 5, 12, 0, 0, 0).getTime();
 
 const getTimeLeft = () => {
   const difference = TARGET_DATE - Date.now();
@@ -246,7 +246,7 @@ const CounterSection = () => {
         >
           On{" "}
           <span className="font-medium text-[2rem] sm:text-[3.25rem]">
-            14th
+            12th
           </span>{" "}
           June 2026
         </motion.p>

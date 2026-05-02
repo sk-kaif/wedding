@@ -201,7 +201,7 @@ const HeroSection = () => {
             custom={0.85}
           >
             <h2 className="text-[22px] md:text-[42px] font-light">
-              From Nakwhwa Family
+              From bhatkar Family
             </h2>
 
             <p className="text-[16px] md:text-[28px] font-light">
