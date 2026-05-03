@@ -3,25 +3,25 @@
 // const events = [
 //   {
 //     name: "Nikah",
-//     subtitle: "June 14, 10:00 AM at <br /> Groom's Home",
+//     subtitle: "June 14, 10:00 AM at <br /> Bride's Home",
 //     side: "left",
 //     top: "18%",
 //   },
 //   {
 //     name: "Walima",
-//     subtitle: "June 14, 10:00 AM at <br /> Groom's Home",
+//     subtitle: "June 14, 10:00 AM at <br /> Bride's Home",
 //     side: "right",
 //     top: "40%",
 //   },
 //   {
 //     name: "Dawat",
-//     subtitle: "June 14, 10:00 AM at <br /> Groom's Home",
+//     subtitle: "June 14, 10:00 AM at <br /> Bride's Home",
 //     side: "left",
 //     top: "62%",
 //   },
 //   {
 //     name: "Rukhsati",
-//     subtitle: "June 14, 10:00 AM at <br /> Groom's Home",
+//     subtitle: "June 14, 10:00 AM at <br /> Bride's Home",
 //     side: "right",
 //     top: "86%",
 //   },
@@ -146,13 +146,13 @@ function TimelinePath() {
 const events = [
   {
     name: "Haldi",
-    subtitle: "June 10, 06:00 PM at <br /> Groom's Home",
+    subtitle: "June 10, 06:00 PM at <br /> Bride's Home",
     side: "left",
     top: "18%",
   },
   {
     name: "Mehdi",
-    subtitle: "June 11, 06:00 PM at <br /> Groom's Home",
+    subtitle: "June 11, 06:00 PM at <br /> Bride's Home",
     side: "right",
     top: "40%",
   },
